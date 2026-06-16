@@ -19,5 +19,16 @@
       "email": "alex.updated@example.com",
       "role": "Senior Developer"
     }
-  }
+  },
+  "getUser": [
+
+    {
+      "userId": 102,
+      "name": "Michael Thompson",
+      "email": "michael.thompson@company.com",
+      "job": "Senior Software Engineer",
+      "city": "New York"
+    }
+
+  ]
 }

@@ -13,14 +13,12 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.baseURI;
 import static io.restassured.RestAssured.given;
-import static org.junit.Assert.assertEquals;
-
+import static org.junit.Assert.*;
 
 public class GetUserStepDefinition {
-    Response response;
-    RequestSpecification request;
-    String requestBody;
 
+    private Response response;
+    private RequestSpecification request;
 
     @Given("User set the base URI for GET request")
     public void user_set_the_base_uri_for_get_request() {
@@ -38,6 +36,7 @@ public class GetUserStepDefinition {
         response = request
                 .when()
                 .get(BaseURIConfigJsonReader.getUserEndpoint());
+
         response.then().log().all();
     }
 
@@ -48,14 +47,25 @@ public class GetUserStepDefinition {
 
     @Then("User verify the response body contains user details")
     public void user_verify_the_response_body_contains_user_details() {
+
+        System.out.println(response.asPrettyString());
+
         List<Map<String, Object>> users = response.jsonPath().getList("");
+
+        assertNotNull(users);
+
+        assertFalse(users.isEmpty());
 
         Map<String, Object> user = users.get(0);
 
-        assertEquals(101, user.get("userId"));
+        assertEquals(102, ((Number) user.get("userId")).intValue());
+
         assertEquals("Michael Thompson", user.get("name"));
+
         assertEquals("michael.thompson@company.com", user.get("email"));
+
         assertEquals("Senior Software Engineer", user.get("job"));
+
         assertEquals("New York", user.get("city"));
     }
 }
